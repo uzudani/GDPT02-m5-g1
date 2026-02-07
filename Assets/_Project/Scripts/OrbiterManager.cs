@@ -10,9 +10,9 @@ public class OrbiterManager : MonoBehaviour
 
     private void Start()
     {
-        SatelliteSystem();
+        StartCoroutine(SatelliteSystem());
     }
-    private void SatelliteSystem()
+    private IEnumerator SatelliteSystem()
     {
         foreach (Orbiter satellite in _satellites)
         {
@@ -21,6 +21,7 @@ public class OrbiterManager : MonoBehaviour
                 Orbiter newSatellite = Instantiate(satellite);
                 newSatellite.transform.position = _center.position;
                 newSatellite.GetComponent<Orbiter>().core = _center;
+                yield return null;
             }
         }
     }
